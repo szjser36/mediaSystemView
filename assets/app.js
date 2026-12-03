@@ -231,7 +231,7 @@
         {
           label: '立柱发起对讲',
           nodes: ['jn-pillar', 'jn-controller', 'jn-booth', 'jn-gateway', 'jn-plugin'],
-          badges: [[940, 545], [820, 690], [600, 262], [860, 470], [640, 245], [985, 430]],
+          badges: [[940, 545], [820, 690], [600, 303], [860, 470], [640, 245], [560, 306]],
           steps: [
             { e: [{ id: 'je-fx-lizhu' }] },
             { e: [{ id: 'je-fx-ctrl-booth' }] },
@@ -244,13 +244,54 @@
         {
           label: '控制机发起对讲',
           nodes: ['jn-controller', 'jn-booth', 'jn-gateway', 'jn-plugin'],
-          badges: [[820, 690], [600, 262], [860, 470], [640, 245], [985, 430]],
+          badges: [[820, 690], [600, 303], [860, 470], [640, 245], [560, 306]],
           steps: [
             { e: [{ id: 'je-fx-ctrl-booth' }] },
             { e: [{ id: 'je-http' }] },
             { e: [{ id: 'je-udp-controller', rev: true }, { id: 'je-udp-plugin', rev: true }] },
             { e: [{ id: 'je-udp-controller', only: true }, { id: 'je-udp-plugin', only: true }] },
             { e: [{ id: 'je-http', rev: true, only: true }] }
+          ]
+        },
+        {
+          label: '立柱发起 · 云托管接听',
+          nodes: ['jn-pillar', 'jn-controller', 'jn-tuoguan', 'jn-tuoguan-backend', 'jn-sig20', 'jn-dispatch', 'jn-gateway', 'jn-plugin'],
+          badges: [[940, 545], [810, 690], [370, 85], [792, 85], [1038, 85], [1000, 135], [957, 470], [1000, 503], [1000, 237], [450, 100]],
+          steps: [
+            { e: [{ id: 'je-fx-lizhu' }] },
+            { e: [{ id: 'je-fx-ctrl-tuoguan' }] },
+            { e: [{ id: 'je-fx-tuoguan-backend' }] },
+            { e: [{ id: 'je-http-tuoguan' }] },
+            { e: [{ id: 'je-mqtt' }] },
+            { e: [{ id: 'je-udp-dispatch-gateway' }, { id: 'je-udp-dispatch-plugin' }] },
+            { e: [{ id: 'je-udp-pillar', rev: true }] },
+            { e: [{ id: 'je-udp-pillar', only: true }] },
+            { e: [{ id: 'je-udp-dispatch-gateway', rev: true, only: true }, { id: 'je-udp-dispatch-plugin', rev: true, only: true }] },
+            { e: [
+                { id: 'je-mqtt', rev: true, only: true },
+                { id: 'je-http-tuoguan', rev: true, only: true },
+                { id: 'je-fx-backend-tuoguan', only: true }
+              ], seq: true }
+          ]
+        },
+        {
+          label: '控制机发起 · 云托管接听',
+          nodes: ['jn-controller', 'jn-tuoguan', 'jn-tuoguan-backend', 'jn-sig20', 'jn-dispatch', 'jn-gateway', 'jn-plugin'],
+          badges: [[810, 690], [370, 85], [792, 85], [1038, 85], [1000, 135], [790, 430], [790, 530], [1000, 237], [450, 100]],
+          steps: [
+            { e: [{ id: 'je-fx-ctrl-tuoguan' }] },
+            { e: [{ id: 'je-fx-tuoguan-backend' }] },
+            { e: [{ id: 'je-http-tuoguan' }] },
+            { e: [{ id: 'je-mqtt' }] },
+            { e: [{ id: 'je-udp-dispatch-gateway' }, { id: 'je-udp-dispatch-plugin' }] },
+            { e: [{ id: 'je-udp-controller', rev: true }] },
+            { e: [{ id: 'je-udp-controller', only: true }] },
+            { e: [{ id: 'je-udp-dispatch-gateway', rev: true, only: true }, { id: 'je-udp-dispatch-plugin', rev: true, only: true }] },
+            { e: [
+                { id: 'je-mqtt', rev: true, only: true },
+                { id: 'je-http-tuoguan', rev: true, only: true },
+                { id: 'je-fx-backend-tuoguan', only: true }
+              ], seq: true }
           ]
         }
       ]
@@ -261,12 +302,30 @@
         {
           label: '岗亭发起监控',
           nodes: ['jn-booth', 'jn-gateway', 'jn-ipc', 'jn-plugin'],
-          badges: [[600, 262], [700, 470], [740, 258], [985, 430]],
+          badges: [[600, 303], [700, 470], [740, 258], [560, 306]],
           steps: [
             { e: [{ id: 'je-http' }] },
             { e: [{ id: 'je-rtsp', rev: true }, { id: 'je-udp-plugin', rev: true }] },
             { e: [{ id: 'je-udp-plugin', only: true }] },
             { e: [{ id: 'je-http', rev: true, only: true }] }
+          ]
+        },
+        {
+          label: '云托管发起监控',
+          nodes: ['jn-tuoguan', 'jn-tuoguan-backend', 'jn-sig20', 'jn-dispatch', 'jn-gateway', 'jn-ipc', 'jn-plugin'],
+          badges: [[370, 85], [792, 85], [1038, 85], [1000, 135], [660, 408], [1000, 237], [450, 100]],
+          steps: [
+            { e: [{ id: 'je-fx-tuoguan-backend' }] },
+            { e: [{ id: 'je-http-tuoguan' }] },
+            { e: [{ id: 'je-mqtt' }] },
+            { e: [{ id: 'je-udp-dispatch-gateway' }, { id: 'je-udp-dispatch-plugin' }] },
+            { e: [{ id: 'je-rtsp', rev: true }] },
+            { e: [{ id: 'je-udp-dispatch-gateway', rev: true, only: true }, { id: 'je-udp-dispatch-plugin', rev: true, only: true }] },
+            { e: [
+                { id: 'je-mqtt', rev: true, only: true },
+                { id: 'je-http-tuoguan', rev: true, only: true },
+                { id: 'je-fx-backend-tuoguan', only: true }
+              ], seq: true }
           ]
         }
       ]
@@ -468,70 +527,93 @@
     return launchPulse(svg, def, it.id, !!it.rev);
   }
 
-  /* 变体循环播放：逐段连接，一个变体播完清线后播下一个，全部播完从头再来 */
-  function playFlowSequence(def, svg, gen) {
-    var v = 0;
-    function playVariant() {
+  /* 单个变体循环播放：逐段连接，播完清线后从头再来（由变体 chips 选择） */
+  function playVariantLoop(def, svg, gen, v) {
+    if (gen !== flowGeneration) return;
+    var variant = def.variants[v];
+    lightNodes(svg, variant.nodes);
+    showVariantLabel(svg, def, variant.label);
+    var i = 0;
+    function next() {
       if (gen !== flowGeneration) return;
-      var variant = def.variants[v];
-      lightNodes(svg, variant.nodes);
-      showVariantLabel(svg, def, variant.label);
-      var i = 0;
-      function next() {
-        if (gen !== flowGeneration) return;
-        if (i >= variant.steps.length) {
+      if (i >= variant.steps.length) {
+        setTimeout(function () {
+          if (gen !== flowGeneration) return;
+          clearLines(svg);
           setTimeout(function () {
-            if (gen !== flowGeneration) return;
-            clearLines(svg);
-            setTimeout(function () {
-              if (gen !== flowGeneration) return;
-              v = (v + 1) % def.variants.length;
-              playVariant();
-            }, RESTART_GAP);
-          }, HOLD_AFTER_DONE);
-          return;
-        }
-        addFlowBadge(svg, def, i, variant.badges);
-        var step = variant.steps[i] || {};
-        var items = step.e || [];
-        if (!items.length) {
-          setTimeout(function () {
-            if (gen === flowGeneration) { i++; next(); }
-          }, STEP_PAUSE);
-          return;
-        }
-        if (step.seq) {
-          /* 顺序飞行：一段到达后下一段再飞（响应按原路逐段返回） */
-          var k = 0;
-          (function flySeq() {
-            if (gen !== flowGeneration) return;
-            if (k >= items.length) {
-              setTimeout(function () {
-                if (gen === flowGeneration) { i++; next(); }
-              }, EDGE_GAP);
-              return;
-            }
-            var d = activateItem(svg, def, items[k]);
-            k++;
-            setTimeout(flySeq, d * 1000 + 60);
-          })();
-        } else {
-          var maxDur = 0;
-          items.forEach(function (it) {
-            var d = activateItem(svg, def, it);
-            if (d > maxDur) maxDur = d;
-          });
-          setTimeout(function () {
-            if (gen === flowGeneration) { i++; next(); }
-          }, maxDur * 1000 + EDGE_GAP);
-        }
+            if (gen === flowGeneration) playVariantLoop(def, svg, gen, v);
+          }, RESTART_GAP);
+        }, HOLD_AFTER_DONE);
+        return;
       }
-      next();
+      addFlowBadge(svg, def, i, variant.badges);
+      var step = variant.steps[i] || {};
+      var items = step.e || [];
+      if (!items.length) {
+        setTimeout(function () {
+          if (gen === flowGeneration) { i++; next(); }
+        }, STEP_PAUSE);
+        return;
+      }
+      if (step.seq) {
+        /* 顺序飞行：一段到达后下一段再飞（响应按原路逐段返回） */
+        var k = 0;
+        (function flySeq() {
+          if (gen !== flowGeneration) return;
+          if (k >= items.length) {
+            setTimeout(function () {
+              if (gen === flowGeneration) { i++; next(); }
+            }, EDGE_GAP);
+            return;
+          }
+          var d = activateItem(svg, def, items[k]);
+          k++;
+          setTimeout(flySeq, d * 1000 + 60);
+        })();
+      } else {
+        var maxDur = 0;
+        items.forEach(function (it) {
+          var d = activateItem(svg, def, it);
+          if (d > maxDur) maxDur = d;
+        });
+        setTimeout(function () {
+          if (gen === flowGeneration) { i++; next(); }
+        }, maxDur * 1000 + EDGE_GAP);
+      }
     }
-    playVariant();
+    next();
   }
 
-  function showTopologyFlow(flowId) {
+  /* ---------- 变体选择 chips：选中后只播放该变体 ---------- */
+  function markActiveChip(flowId, v) {
+    var panel = document.getElementById(flowId);
+    if (!panel) return;
+    var chips = panel.querySelectorAll('.variant-switch .v-chip');
+    Array.prototype.forEach.call(chips, function (c, i) {
+      c.classList.toggle('active', i === v);
+    });
+  }
+
+  function buildVariantChips(flowId, def) {
+    var panel = document.getElementById(flowId);
+    if (!panel) return;
+    var holder = panel.querySelector('.variant-switch');
+    if (!holder) return;
+    holder.innerHTML = '';
+    if (def.variants.length <= 1) return;
+    def.variants.forEach(function (variant, idx) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'v-chip' + (idx === 0 ? ' active' : '');
+      chip.textContent = variant.label;
+      chip.addEventListener('click', function () {
+        startFlowVariant(flowId, idx);
+      });
+      holder.appendChild(chip);
+    });
+  }
+
+  function startFlowVariant(flowId, v) {
     var def = FLOWS[flowId];
     if (!def) return;
     var svg = document.getElementById(def.svg);
@@ -540,7 +622,15 @@
     var gen = flowGeneration;
     svg.classList.add('flow-on');
     if (def.type === 'monitor') svg.classList.add('mflow');
-    playFlowSequence(def, svg, gen);
+    markActiveChip(flowId, v);
+    playVariantLoop(def, svg, gen, v);
+  }
+
+  function showTopologyFlow(flowId) {
+    var def = FLOWS[flowId];
+    if (!def) return;
+    buildVariantChips(flowId, def);
+    startFlowVariant(flowId, 0);
   }
 
   /* ---------- 业务流程按钮：对讲呼叫 / 监控（各模式独立，再次点击可收起） ---------- */

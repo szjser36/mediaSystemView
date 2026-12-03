@@ -191,6 +191,20 @@ td.no { color: var(--accent); font-weight: 700; white-space: nowrap; }
 .flow-card { background: var(--bg2); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 24px 22px; max-width: 900px; }
 .flow-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
 .flow-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+.variant-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 16px; }
+.v-chip {
+  appearance: none; cursor: pointer; font-family: inherit;
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 999px;
+  padding: 5px 13px; transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.v-chip:hover { color: var(--accent); border-color: var(--accent); }
+.v-chip.active {
+  color: #fff; border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+}
+.v-chip:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
 .flow-steps { list-style: none; position: relative; }
 .flow-steps::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: var(--rule); }
 .flow-steps li { position: relative; padding-left: 46px; }
@@ -280,7 +294,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
     <p class="lede">云停车模式与 Jielink 模式下的设备连接关系与通信协议总览，覆盖页面、插件、信令、调度、媒体网关与现场设备的完整链路。</p>
     <div class="stats">
       <span class="stat"><b>2</b>种模式</span>
-      <span class="stat"><b>20</b>条链路</span>
+      <span class="stat"><b>24</b>条链路</span>
       <span class="stat"><b>7</b>类协议通道</span>
     </div>
   </header>
@@ -350,7 +364,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <g class="lbl l-ws"><rect x="233.5" y="238.5" width="73" height="20" rx="10"/><text x="270" y="248.5">WebSocket</text></g>
             <path id="ce-ws-duty" class="edge e-ws" d="M220,322 L320,300" marker-start="url(#m-ws-s)" marker-end="url(#m-ws-e)"/>
             <g class="lbl l-ws"><rect x="233.5" y="301" width="73" height="20" rx="10"/><text x="270" y="311">WebSocket</text></g>
-            <path id="ce-oss" class="edge e-oss" d="M355,226 L355,170 L835,144" marker-end="url(#m-oss-e)"/>
+            <path id="ce-oss" class="edge e-oss" d="M520,245 L760,112" marker-end="url(#m-oss-e)"/>
             <g class="lbl l-oss"><rect x="548" y="147" width="94" height="20" rx="10"/><text x="595" y="157">录像 / 截图上传</text></g>
             <path id="ce-udp-plugin" class="edge e-udp" d="M520,255 L760,402" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
             <g class="lbl l-udp"><rect x="622.5" y="318" width="35" height="20" rx="10"/><text x="640" y="328">UDP</text></g>
@@ -487,6 +501,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
       <div class="flow-panel" id="flow-cloud-intercom">
         <div class="flow-card">
           <p class="flow-title">云停车模式 · 对讲呼叫链路</p>
+          <div class="variant-switch"></div>
           <ol class="flow-steps">
             <li>
               <span class="step-no">1</span>
@@ -552,12 +567,13 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
               </div>
             </li>
           </ol>
-          <p class="flow-note">接听方分为中心值班室、云托管页面两种（云托管页面经独立的云托管后台走相同链路），发起方分为立柱、控制机两种，共四种组合；播放时依次演示：立柱发起·值班室接听 → 控制机发起·值班室接听 → 立柱发起·云托管接听 → 控制机发起·云托管接听。</p>
+          <p class="flow-note">接听方分为中心值班室、云托管页面两种（云托管页面经独立的云托管后台走相同链路），发起方分为立柱、控制机两种，共四种组合；点击上方标签可选择要播放的组合，选中后循环播放。</p>
         </div>
       </div>
       <div class="flow-panel" id="flow-cloud-monitor">
         <div class="flow-card">
           <p class="flow-title">云停车模式 · 监控链路</p>
+          <div class="variant-switch"></div>
           <ol class="flow-steps">
             <li>
               <span class="step-no">1</span>
@@ -609,7 +625,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
               </div>
             </li>
           </ol>
-          <p class="flow-note">发起方分为云停车岗亭页面、中心值班室页面、云托管页面三种（云托管页面经独立的云托管后台），调度分发目标分为超眸相机、控制机两种，共六种组合；播放时依次演示六种组合，除发起方与分发目标外后续流程一致；分发目标为控制机时，控制机会先打开 IPC 相机（RTSP），相机结果随响应一并返回调度，最终按原路返回到对应发起页面。</p>
+          <p class="flow-note">发起方分为云停车岗亭页面、中心值班室页面、云托管页面三种（云托管页面经独立的云托管后台），调度分发目标分为超眸相机、控制机两种，共六种组合；点击上方标签可选择要播放的组合，选中后循环播放；除发起方与分发目标外后续流程一致；分发目标为控制机时，控制机会先打开 IPC 相机（RTSP），相机结果随响应一并返回调度，最终按原路返回到对应发起页面。</p>
         </div>
       </div>
 
@@ -664,20 +680,23 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
     <section id="pane-jielink" class="mode-pane" role="tabpanel" aria-label="Jielink 模式">
       <h2><span class="num">02</span>Jielink 模式</h2>
       <p class="mode-desc">
-        <strong>jielink 岗亭页面</strong>通过 WebSocket 与<strong>音视频插件</strong>通信，插件经 UDP 连接<strong>媒体网关</strong>；
+        <strong>jielink 岗亭页面 / 云托管页面</strong>通过 WebSocket 与<strong>音视频插件</strong>通信，插件经 UDP 连接<strong>媒体网关</strong>；
         <strong>控制机</strong>同样经 UDP 接入媒体网关，媒体网关通过 RTSP 从 <strong>IPC 相机</strong>拉取视频流。jielink
-        通过调用媒体网关的 <strong>HTTP 接口</strong>发起监控与对讲。对讲参数经<strong>运维平台</strong>下发到媒体网关与控制机；<strong>立柱</strong>接入控制机，同时连接媒体网关。
+        通过调用媒体网关的 <strong>HTTP 接口</strong>发起监控与对讲；云托管页面发起的对讲 / 监控经<strong>云托管后台</strong>调用
+        <strong>2.0 信令服务器</strong> HTTP 接口，信令经 MQTT 送达<strong>调度服务器</strong>，调度同时分发到媒体网关与插件，两端响应回到调度后按原路返回。对讲参数经<strong>运维平台</strong>下发到媒体网关与控制机；<strong>立柱</strong>接入控制机，同时连接媒体网关。
       </p>
       <div class="callout">
-        <strong>与云停车模式的差异：</strong>无 2.0 信令服务器与调度服务，媒体与对讲链路统一收敛至媒体网关；监控、对讲均由 jielink 调用媒体网关 HTTP 接口发起；对讲参数同样由运维平台统一下发（目标为媒体网关与控制机）。
+        <strong>与云停车模式的差异：</strong>岗亭侧媒体与对讲链路统一收敛至媒体网关，监控、对讲由 jielink 调用媒体网关 HTTP 接口发起；云托管页面则经云托管后台 → 2.0 信令 → 调度的云端链路，由调度同时分发到媒体网关与插件；对讲参数同样由运维平台统一下发（目标为媒体网关与控制机）。
       </div>
 
       <figure class="diagram">
         <div class="svg-wrap">
           <svg id="svg-jielink" viewBox="0 0 1280 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jielink 模式音视频链路拓扑图">
             <!-- 分区 -->
-            <rect class="zone" x="30" y="100" width="500" height="260" rx="14"/>
-            <text class="z-label" x="46" y="122">岗亭端（jielink）</text>
+            <rect class="zone" x="30" y="80" width="500" height="280" rx="14"/>
+            <text class="z-label" x="46" y="102">岗亭 / 云托管（jielink）</text>
+            <rect class="zone" x="535" y="10" width="705" height="128" rx="14"/>
+            <text class="z-label" x="551" y="32">云端服务（云托管链路）</text>
             <rect class="zone" x="660" y="240" width="360" height="180" rx="14"/>
             <text class="z-label" x="1004" y="262" text-anchor="end">服务端</text>
             <rect class="zone" x="280" y="520" width="980" height="200" rx="14"/>
@@ -686,21 +705,34 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <text class="z-label" x="56" y="582">运维</text>
 
             <!-- 连线 -->
-            <path id="je-ws" class="edge e-ws" d="M230,185 L320,185" marker-start="url(#m-ws-s)" marker-end="url(#m-ws-e)"/>
-            <g class="lbl l-ws"><rect x="238.5" y="175" width="73" height="20" rx="10"/><text x="275" y="185">WebSocket</text></g>
+            <path id="je-ws-tuoguan" class="edge e-ws" d="M230,151 L320,168" marker-start="url(#m-ws-s)" marker-end="url(#m-ws-e)"/>
+            <g class="lbl l-ws"><rect x="238.5" y="149.5" width="73" height="20" rx="10"/><text x="275" y="159.5">WebSocket</text></g>
+            <path id="je-ws" class="edge e-ws" d="M230,241 L320,202" marker-start="url(#m-ws-s)" marker-end="url(#m-ws-e)"/>
+            <g class="lbl l-ws"><rect x="238.5" y="211.5" width="73" height="20" rx="10"/><text x="275" y="221.5">WebSocket</text></g>
             <path id="je-udp-plugin" class="edge e-udp" d="M415,220 L850,280" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
             <g class="lbl l-udp"><rect x="615" y="240" width="35" height="20" rx="10"/><text x="632.5" y="250">UDP</text></g>
             <path id="je-udp-controller" class="edge e-udp" d="M790,570 L790,370" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
             <g class="lbl l-udp"><rect x="772.5" y="460" width="35" height="20" rx="10"/><text x="790" y="470">UDP</text></g>
             <path id="je-rtsp" class="edge e-rtsp" d="M505,570 L720,345" marker-end="url(#m-rtsp-e)"/>
             <g class="lbl l-rtsp"><rect x="576" y="447" width="73" height="20" rx="10"/><text x="612.5" y="457">RTSP 拉流</text></g>
-            <path id="je-http" class="edge e-http" d="M140,220 L790,280" marker-start="url(#m-http-s)" marker-end="url(#m-http-e)"/>
-            <g class="lbl l-http"><rect x="394" y="240" width="142" height="20" rx="10"/><text x="465" y="250">HTTP（发起监控 / 对讲）</text></g>
+            <path id="je-http" class="edge e-http" d="M140,276 L720,310" marker-start="url(#m-http-s)" marker-end="url(#m-http-e)"/>
+            <g class="lbl l-http"><rect x="359" y="283" width="142" height="20" rx="10"/><text x="430" y="293">HTTP（发起监控 / 对讲）</text></g>
             <path id="je-cfg-pillar" class="edge e-cfg" d="M880,605 L1000,605" marker-end="url(#m-cfg-e)"/>
             <g class="lbl l-cfg"><rect x="900" y="570" width="80" height="20" rx="10"/><text x="940" y="580">对讲参数配置</text></g>
             <path id="je-udp-pillar" class="edge e-udp" d="M1085,570 L830,370" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
             <path id="je-fx-lizhu" class="edge fx" d="M1000,598 Q940,530 880,598" marker-end="url(#m-ws-e)"/>
-            <path id="je-fx-ctrl-booth" class="edge fx" d="M820,640 L820,730 L20,730 L20,185 L50,185" marker-end="url(#m-ws-e)"/>
+            <path id="je-fx-ctrl-booth" class="edge fx" d="M820,640 L820,730 L20,730 L20,241 L50,241" marker-end="url(#m-ws-e)"/>
+            <path id="je-fx-ctrl-tuoguan" class="edge fx" d="M810,640 L810,742 L12,742 L12,151 L50,151" marker-end="url(#m-ws-e)"/>
+            <path id="je-http-tuoguan" class="edge e-http" d="M700,85 L810,85" marker-start="url(#m-http-s)" marker-end="url(#m-http-e)"/>
+            <g class="lbl l-http"><rect x="709" y="75" width="66" height="20" rx="10"/><text x="742" y="85">HTTP 接口</text></g>
+            <path id="je-mqtt" class="edge e-mqtt" d="M960,85 L1060,85" marker-start="url(#m-mqtt-s)" marker-end="url(#m-mqtt-e)"/>
+            <g class="lbl l-mqtt"><rect x="968.5" y="75" width="53" height="20" rx="10"/><text x="995" y="85">MQTT</text></g>
+            <path id="je-udp-dispatch-gateway" class="edge e-udp" d="M1220,120 L920,280" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
+            <g class="lbl l-udp"><rect x="1052.5" y="190" width="35" height="20" rx="10"/><text x="1070" y="200">UDP</text></g>
+            <path id="je-udp-dispatch-plugin" class="edge e-udp" d="M1145,120 L510,185" marker-start="url(#m-udp-s)" marker-end="url(#m-udp-e)"/>
+            <g class="lbl l-udp"><rect x="810" y="142.5" width="35" height="20" rx="10"/><text x="827.5" y="152.5">UDP</text></g>
+            <path id="je-fx-tuoguan-backend" class="edge fx" d="M195,116 L195,85 L545,85" marker-end="url(#m-ws-e)"/>
+            <path id="je-fx-backend-tuoguan" class="edge fx" d="M545,100 L220,100 L220,116" marker-end="url(#m-ws-e)"/>
             <path id="je-cfg-ops-controller" class="edge e-cfg" d="M240,660 L760,640" marker-end="url(#m-cfg-e)"/>
             <g class="lbl l-cfg"><rect x="460" y="645" width="80" height="20" rx="10"/><text x="500" y="655">对讲参数下发</text></g>
             <path id="je-cfg-ops-gateway" class="edge e-cfg" d="M240,630 L720,325" marker-end="url(#m-cfg-e)"/>
@@ -708,11 +740,17 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <g class="lbl l-udp"><rect x="940" y="460" width="35" height="20" rx="10"/><text x="957.5" y="470">UDP</text></g>
 
             <!-- 节点 -->
+            <g class="node cat-page" id="jn-tuoguan">
+              <rect class="card" x="50" y="116" width="180" height="70" rx="10"/>
+              <rect class="accent" x="50" y="128" width="4" height="46" rx="2"/>
+              <text class="n-title" x="140" y="147">云托管页面</text>
+              <text class="n-sub" x="140" y="169">WebSocket 接入插件</text>
+            </g>
             <g class="node cat-page" id="jn-booth">
-              <rect class="card" x="50" y="150" width="180" height="70" rx="10"/>
-              <rect class="accent" x="50" y="162" width="4" height="46" rx="2"/>
-              <text class="n-title" x="140" y="181">jielink 岗亭页面</text>
-              <text class="n-sub" x="140" y="203">业务页面</text>
+              <rect class="card" x="50" y="206" width="180" height="70" rx="10"/>
+              <rect class="accent" x="50" y="218" width="4" height="46" rx="2"/>
+              <text class="n-title" x="140" y="237">jielink 岗亭页面</text>
+              <text class="n-sub" x="140" y="259">业务页面</text>
             </g>
             <g class="node cat-plugin" id="jn-plugin">
               <rect class="card" x="320" y="150" width="190" height="70" rx="10"/>
@@ -726,6 +764,24 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
               <text class="n-title" x="830" y="315">媒体网关</text>
               <text class="n-sub" x="830" y="337">流媒体 · 对讲转发服务</text>
               <text class="n-sub" x="830" y="357">HTTP 接口 · RTSP 拉流 · UDP 通道</text>
+            </g>
+            <g class="node cat-cloud" id="jn-tuoguan-backend">
+              <rect class="card" x="545" y="50" width="155" height="70" rx="10"/>
+              <rect class="accent" x="545" y="62" width="4" height="46" rx="2"/>
+              <text class="n-title" x="622.5" y="81">云托管后台</text>
+              <text class="n-sub" x="622.5" y="103">业务后台</text>
+            </g>
+            <g class="node cat-cloud" id="jn-sig20">
+              <rect class="card" x="810" y="50" width="150" height="70" rx="10"/>
+              <rect class="accent" x="810" y="62" width="4" height="46" rx="2"/>
+              <text class="n-title" x="885" y="81">2.0 信令服务器</text>
+              <text class="n-sub" x="885" y="103">信令服务</text>
+            </g>
+            <g class="node cat-cloud" id="jn-dispatch">
+              <rect class="card" x="1060" y="50" width="170" height="70" rx="10"/>
+              <rect class="accent" x="1060" y="62" width="4" height="46" rx="2"/>
+              <text class="n-title" x="1145" y="81">调度服务器</text>
+              <text class="n-sub" x="1145" y="103">消息调度</text>
             </g>
             <g class="node cat-device" id="jn-controller">
               <rect class="card" x="700" y="570" width="180" height="70" rx="10"/>
@@ -766,6 +822,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
       <div class="flow-panel" id="flow-jielink-intercom">
         <div class="flow-card">
           <p class="flow-title">Jielink 模式 · 对讲呼叫链路</p>
+          <div class="variant-switch"></div>
           <ol class="flow-steps">
             <li>
               <span class="step-no">1</span>
@@ -777,8 +834,8 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <li>
               <span class="step-no">2</span>
               <div>
-                <p class="step-path">控制机 <i class="arr">→</i> jielink 岗亭</p>
-                <p class="step-desc">控制机将事件上报到 jielink 岗亭</p>
+                <p class="step-path">控制机 <i class="arr">→</i> jielink 岗亭 / 云托管页面</p>
+                <p class="step-desc">控制机将事件上报到 jielink 岗亭或云托管页面</p>
               </div>
             </li>
             <li>
@@ -810,12 +867,13 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
               </div>
             </li>
           </ol>
-          <p class="flow-note">控制机发起对讲：无「立柱上传事件」步骤，由控制机直接上报事件到 jielink 岗亭，对讲消息分发到控制机与音视频插件（立柱不参与），控制机返回响应给媒体网关；播放时先演示立柱发起，再演示控制机发起。</p>
+          <p class="flow-note">接听方分为 jielink 岗亭、云托管页面两种：岗亭接听由岗亭调用媒体网关 HTTP 接口；云托管页面接听则经云托管后台调用 2.0 信令 HTTP 接口，MQTT 送达调度，调度同时分发到媒体网关与插件，媒体网关再把对讲消息转发给立柱 / 控制机，两端响应回到调度后按原路返回。控制机发起无「立柱上传事件」步骤（岗亭接听时对讲消息分发到控制机与插件，立柱不参与）。点击上方标签可选择要播放的组合，选中后循环播放。</p>
         </div>
       </div>
       <div class="flow-panel" id="flow-jielink-monitor">
         <div class="flow-card">
           <p class="flow-title">Jielink 模式 · 监控链路</p>
+          <div class="variant-switch"></div>
           <ol class="flow-steps">
             <li>
               <span class="step-no">1</span>
@@ -846,6 +904,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
               </div>
             </li>
           </ol>
+          <p class="flow-note">云托管发起监控：经云托管后台调用 2.0 信令 HTTP 接口，MQTT 送达调度，调度同时分发到媒体网关与插件，媒体网关打开 IPC 相机（RTSP，单向打开请求），随后网关与插件的响应消息回到调度，按原路返回；点击上方标签可选择要播放的组合，选中后循环播放。</p>
         </div>
       </div>
 
@@ -879,7 +938,7 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <tr><th>#</th><th>链路</th><th>协议 · 方式</th><th>说明</th></tr>
           </thead>
           <tbody>
-            <tr><td class="no">1</td><td class="link">jielink 岗亭页面 ↔ 音视频插件</td><td><span class="proto proto-ws">WebSocket</span></td><td>页面与插件间本地双向通信</td></tr>
+            <tr><td class="no">1</td><td class="link">jielink 岗亭 / 云托管页面 ↔ 音视频插件</td><td><span class="proto proto-ws">WebSocket</span></td><td>页面与插件间本地双向通信</td></tr>
             <tr><td class="no">2</td><td class="link">音视频插件 → 媒体网关</td><td><span class="proto proto-udp">UDP</span></td><td>媒体 / 对讲数据通道</td></tr>
             <tr><td class="no">3</td><td class="link">控制机 → 媒体网关</td><td><span class="proto proto-udp">UDP</span></td><td>控制机接入媒体网关</td></tr>
             <tr><td class="no">4</td><td class="link">IPC 相机 → 媒体网关</td><td><span class="proto proto-rtsp">RTSP</span></td><td>媒体网关经 RTSP 从 IPC 相机拉取视频流</td></tr>
@@ -887,6 +946,10 @@ svg.mflow .edge.fx { stroke: var(--accent2); }
             <tr><td class="no">6</td><td class="link">控制机 → 立柱</td><td><span class="proto proto-cfg">参数配置</span></td><td>立柱接入控制机，对讲参数由控制机配置</td></tr>
             <tr><td class="no">7</td><td class="link">运维平台 → 控制机 / 媒体网关</td><td><span class="proto proto-cfg">参数下发</span></td><td>对讲参数经运维平台下发到媒体网关与控制机</td></tr>
             <tr><td class="no">8</td><td class="link">立柱 → 媒体网关</td><td><span class="proto proto-udp">UDP</span></td><td>立柱同时接入媒体网关</td></tr>
+            <tr><td class="no">9</td><td class="link">云托管后台 → 2.0 信令服务器</td><td><span class="proto proto-http">HTTP</span></td><td>云托管后台调用 2.0 信令服务器 HTTP 接口</td></tr>
+            <tr><td class="no">10</td><td class="link">2.0 信令服务器 → 调度服务器</td><td><span class="proto proto-mqtt">MQTT</span></td><td>信令消息经 MQTT 送达调度</td></tr>
+            <tr><td class="no">11</td><td class="link">调度服务器 → 媒体网关</td><td><span class="proto proto-udp">UDP</span></td><td>调度将对讲 / 监控消息分发到媒体网关</td></tr>
+            <tr><td class="no">12</td><td class="link">调度服务器 → 音视频插件</td><td><span class="proto proto-udp">UDP</span></td><td>调度同时将消息分发到插件</td></tr>
           </tbody>
         </table>
       </div>
