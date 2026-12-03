@@ -412,27 +412,52 @@
     return out;
   }
 
+  /* 用 requestAnimationFrame 驱动箭头沿路径飞行
+     （不依赖 SMIL 时钟：SMIL 的 begin 相对文档就绪时间，部署环境加载慢时会与 JS 定时器错位，
+       导致箭头飞到一半被移除；rAF 与 JS 同一时钟，任何环境都稳定） */
   function launchPulse(svg, def, edgeId, rev) {
     var edge = document.getElementById(edgeId);
     if (!edge) return 0;
     var dur = edgeDuration(edge);
+    var track = edge;
+    var probe = null;
+    if (rev) {
+      probe = document.createElementNS(SVG_NS, 'path');
+      probe.setAttribute('d', reversePath(edge.getAttribute('d')));
+      probe.setAttribute('fill', 'none');
+      probe.setAttribute('stroke', 'none');
+      svg.appendChild(probe);
+      track = probe;
+    }
+    var total = 60;
+    try { total = track.getTotalLength() || 60; } catch (e) { total = 60; }
+
     var pulse = document.createElementNS(SVG_NS, 'path');
     pulse.setAttribute('d', 'M-16,-2.5 L-5,-2.5 L-5,-7 L10,0 L-5,7 L-5,2.5 L-16,2.5 Z');
     pulse.setAttribute('class', 'flow-pulse' + (def.type === 'monitor' ? ' m' : ''));
-    var anim = document.createElementNS(SVG_NS, 'animateMotion');
-    anim.setAttribute('dur', dur.toFixed(2) + 's');
-    anim.setAttribute('repeatCount', '1');
-    anim.setAttribute('fill', 'freeze');
-    anim.setAttribute('rotate', 'auto');
-    anim.setAttribute('path', rev ? reversePath(edge.getAttribute('d')) : edge.getAttribute('d'));
-    anim.setAttribute('begin', (performance.now() / 1000).toFixed(2) + 's');
-    pulse.appendChild(anim);
+    var p0 = track.getPointAtLength(0);
+    pulse.setAttribute('transform', 'translate(' + p0.x + ',' + p0.y + ')');
     svg.appendChild(pulse);
-    /* 箭头到达后移除，避免残留在端点 */
+
     var gen = flowGeneration;
-    setTimeout(function () {
-      if (gen === flowGeneration && pulse.parentNode) pulse.parentNode.removeChild(pulse);
-    }, dur * 1000 + 150);
+    var start = null;
+    function cleanup() {
+      if (probe && probe.parentNode) probe.parentNode.removeChild(probe);
+      if (pulse.parentNode) pulse.parentNode.removeChild(pulse);
+    }
+    function frame(now) {
+      if (gen !== flowGeneration || !pulse.parentNode) { cleanup(); return; }
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / (dur * 1000));
+      var dist = t * total;
+      var pt = track.getPointAtLength(dist);
+      var pt2 = track.getPointAtLength(Math.min(total, dist + 1));
+      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+      pulse.setAttribute('transform',
+        'translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+      if (t < 1) { window.requestAnimationFrame(frame); } else { cleanup(); }
+    }
+    window.requestAnimationFrame(frame);
     return dur;
   }
 
